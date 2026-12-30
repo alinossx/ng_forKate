@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Дом, где идёт дождь</title>
+<meta name="claude:search" content="Визуальная новелла от первого лица на русском: Екатерина на площади Гриммо, 12. Главы, выбор ответов, алмазы, сохранение, свои портреты эмоций.">
+<style>
+html,body{margin:0;height:100%;background:#100d0b;color:#eee3cc;font-family:Georgia,serif;color-scheme:dark}
+#g{position:relative;height:100%;max-width:480px;margin:auto;overflow:hidden;background:radial-gradient(circle at 50% 30%,#57422a,#1c1511 55%,#0b0908)}
+#top{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;z-index:2}
+#por{position:absolute;top:10%;left:0;right:0;bottom:0;overflow:hidden}
+#por img{position:absolute;bottom:0;left:50%;height:100%;width:auto;transform:translateX(-50%)}
+#emo{display:none;font-style:italic;color:#d8bd85;background:#000a;padding:3px 12px;border-radius:12px}
+#ui{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-height:52%;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#box{background:#eadfc6;color:#241a12;border:3px double #7a5c32;border-radius:6px;padding:20px 14px 14px;min-height:84px;font-size:17px;line-height:1.4;position:relative;margin-top:14px;flex:none}
+#who{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:#19120e;color:#eee3cc;padding:2px 20px;font-size:15px}
+button{font:16px Georgia,serif;color:#eee3cc;background:#19120eee;border:1px solid #b99a62;border-radius:6px;padding:11px;cursor:pointer}
+#ui button{display:flex;justify-content:space-between;gap:8px;text-align:left}
+.full{position:absolute;inset:0;z-index:5;background:#0b0908;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px;text-align:center;transition:opacity .7s;overflow:auto}
+.off{opacity:0;pointer-events:none}
+.full button{width:100%;max-width:300px;flex:none}
+</style></head><body><div id="g">
+<div id="bg" style="position:absolute;inset:0;background:center/cover"></div>
+<div id="top"><button id="m">☰</button><button id="dm"></button></div>
+<div id="por"><span id="emo"></span></div>
+<div id="ui"></div>
+<div id="s" class="full"></div>
+</div>
+<input type="file" id="f" accept="image/*" hidden>
+<script>
+const E={n:"спокойствие",s:"улыбка",b:"смущение",t:"усталость",a:"злость",g:"грусть",u:"удивление"};
+const R=(e,x)=>["r",e,x],N=(x,l)=>["n",x,l],L={h:"прихожая",k:"кухня",l:"библиотека",m:"главное меню"},C=(...o)=>({c:o});
+const CH=[
+{name:"Площадь Гриммо, двенадцать",steps:[
+N("Лето 1995 года. Дверь дома Блэков закрывается за мной, отрезая шум дождя. Я приехала разбирать архивы для Ордена Феникса.","h"),
+N("В полутёмном коридоре стоит высокий мужчина в поношенном пиджаке. На лице тонкие шрамы, под глазами тени."),
+R("s","Екатерина, верно? Ремус Люпин. Только тише у портрета, прошу вас. У миссис Блэк очень чуткий сон."),
+C(["Шёпотом: «Приятно познакомиться, мистер Люпин».",0,1,[R("s","Ремус. «Мистер Люпин» остался в одном кабинете в Хогвартсе.")]],
+["«А если я всё-таки чихну?»",100,2,[R("u","Тогда нас обоих назовут осквернителями рода."),R("s","Впрочем, меня уже называли. Вы быстро освоитесь.")]]),
+N("Он берёт мой чемодан раньше, чем я успеваю возразить. Мы спускаемся на кухню.","k"),
+R("n","Чай или сразу в библиотеку? Предупреждаю: один из шкафов там кусается."),
+C(["«Сначала чай».",0,1,[R("s","Мудрое решение. Шкаф подождёт.")]],["«Сначала шкаф».",0,0,[R("u","Смело. Тогда перчатки. Я настаиваю.")]]),
+N("Поздний вечер. Я сижу над пергаментами. Ремус возвращается с дежурства, промокший насквозь.","l"),
+R("t","Вы ещё не спите? Эти письма ждали двадцать лет, подождут и до утра."),
+C(["Молча придвинуть ему горячую кружку.",100,2,[R("u","Это мне?"),R("b","Благодарю. Я… не ожидал."),N("Он садится напротив, а не в дальнем конце стола.")]],
+["«Как прошло дежурство?»",0,1,[R("t","Тихо. В наше время это лучшее, что можно сказать.")]],
+["«Мне нужно закончить».",0,0,[R("n","Понимаю. Свечу всё же придвиньте, испортите глаза.")]]),
+N("Уходя, он оставляет на краю стола плитку шоколада. Без единого слова.")]},
+{name:"Ночь перед полнолунием",steps:[
+N("Прошёл почти месяц. Мы разбираем архив вдвоём, и его привычка заваривать чай на две чашки уже никого не удивляет.","l"),
+R("t","Завтра и послезавтра меня не будет. Шифр в синей папке, ключ я записал для вас."),
+C(["«Я знаю про полнолуние. Чем помочь?»",150,2,[R("u","Знаете. И всё ещё сидите так близко."),R("g","Обычно люди отодвигают стул."),N("Я не отодвигаю. Он долго смотрит в чашку.")]],
+["«Хорошо. Берегите себя».",0,1,[R("s","Постараюсь. Хотя в этом деле я не лучший специалист.")]]),
+N("На кухню заглядывает Сириус, насмешливо смотрит на две чашки и удаляется, насвистывая.","k"),
+R("b","Не обращайте внимания. Ему скучно взаперти."),
+N("Через три дня Ремус входит в библиотеку, держась за косяк.","l"),
+C(["«Сядьте. Немедленно».",0,1,[R("s","Есть, профессор."),N("Он послушно опускается в кресло.")]],
+["Укрыть его пледом, ничего не спрашивая.",100,2,[R("b","Екатерина, не стоит так хлопотать."),R("t","…Но плед оставьте.")]],
+["«Вы с ума сошли вставать в таком виде?»",0,0,[R("a","Я сам решаю, когда мне вставать."),R("g","Простите. Я не привык, что это кого-то тревожит.")]]),
+N("Дождь стучит в окно. Он засыпает в кресле с раскрытой книгой, а я тихо убавляю свет."),
+R("t","Не уходите пока… Здесь хорошо работается. Вдвоём.")]},
+{name:"Шоколад на Рождество",steps:[
+N("Декабрь. Сириус распевает гимны на лестнице, в прихожей пахнет хвоей и мокрыми мантиями.","h"),
+R("s","Осторожнее, над дверью омела. Близнецы заколдовали её: она преследует людей."),
+C(["«Тогда бежим вместе».",100,2,[R("u","Бежим?"),N("Он хватает меня за руку, и мы ныряем в кухню. Руку он отпускает не сразу.","k"),R("b","Простите. Рефлекс.")]],
+["«Пусть сначала догонит».",0,1,[R("s","Самоуверенно. Мне нравится.")]]),
+N("Ночью мы остаёмся на кухне одни. Он неловко пододвигает ко мне свёрток в старой газете.","k"),
+R("b","Это пустяк. Перчатки. У вас вечно мёрзнут руки над архивом."),
+C(["Надеть их сразу и протянуть ему ладони: «Проверьте».",150,2,[R("u","Екатерина…"),N("Он осторожно берёт мои ладони в свои. Шрам на его запястье совсем близко."),R("b","Кажется, впору.")]],
+["«Спасибо. Вы заметили».",0,2,[R("s","Я замечаю больше, чем следовало бы.")]],
+["«Не стоило тратиться».",0,0,[R("t","Возможно. Но мне хотелось.")]]),
+N("Из прихожей доносится голос Снейпа. Он цедит что-то о том, кому опасно доверять девушек и ключи от архива.","h"),
+C(["«Я сама решаю, кому доверять».",0,2,[R("u","Вам не нужно было за меня заступаться."),R("g","Но… давно никто этого не делал.")]],
+["Промолчать и встать рядом с Ремусом.",0,1,[R("n","Доброй ночи, Северус. Не споткнитесь о порог.")]])]},
+{name:"Слишком опасно",steps:[
+N("Весна. Уже неделю Ремус приходит в библиотеку, только когда меня там нет. Чашка на столе теперь одна.","l"),
+N("Я дожидаюсь его далеко за полночь."),
+R("u","Вы не спите."),
+C(["«Вы меня избегаете».",0,2,[R("t","Да. И, как видите, довольно неумело.")]],
+["«Чай остывает».",0,1,[R("g","Не нужно меня ждать, Екатерина.")]]),
+R("g","Я старше вас, у меня нет ни работы, ни денег. И раз в месяц я перестаю быть собой."),
+R("a","Вы должны бы это понимать, а не смотреть на меня так!"),
+C(["«Решать за меня вы не будете».",0,2,[R("u","…Упрямая."),R("t","И возразить мне, кажется, нечего.")]],
+["Молча положить на стол половину его шоколада.",150,3,[N("Он долго смотрит на фольгу, потом садится рядом."),R("s","Моё же средство против меня. Нечестно.")]],
+["«Как скажете».",0,0,[R("g","Так будет разумнее.")]]),
+N("Дождь стихает. Мы стоим у окна так близко, что я чувствую тепло его рукава.")]}];
+const $=i=>document.getElementById(i),mem={};
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]}};
+const set=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let st,q=[],cur="n",pics=get("dg_p")||{},pick;
+const fresh=()=>({ch:0,i:0,d:500,t:0});
+const gem=()=>$("dm").textContent="💎 "+st.d;
+function face(e){cur=e;$("por").querySelector("img")?.remove();
+ if(pics[e]){const im=new Image();im.src=pics[e];$("por").prepend(im)}
+ $("emo").textContent=E[e]}
+function place(l){const p=pics["bg_"+l];$("bg").style.backgroundImage=p?`linear-gradient(#0004,#0007),url(${p})`:""}
+function screen(html){$("s").style.background="";$("s").innerHTML=html;$("s").classList.remove("off")}
+function btn(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;$("s").append(b)}
+function menu(){const sv=get("dg_s"),max=get("dg_max")||0;
+ screen("<h1>Дом, где идёт дождь</h1><i>Гриммо, 12</i>");
+ if(pics.bg_m)$("s").style.background=`linear-gradient(#0009,#0009),url(${pics.bg_m}) center/cover`;
+ btn("Играть сначала",()=>title(fresh()));
+ if(sv)btn("Продолжить: глава "+(sv.ch+1),()=>sv.i?play(sv):title(sv));
+ for(let c=1;c<=max;c++){const s=get("dg_c"+c);if(s)btn("С главы "+(c+1),()=>title(s))}
+ btn("Портреты Ремуса",portraits);btn("Фоны локаций",backs)}
+function backs(){screen("<b>Загрузите фон для каждой локации</b><i>Лучше вертикальные картинки</i>");
+ for(const k in L)btn(L[k]+(pics["bg_"+k]?" ✓":""),()=>{pick="bg_"+k;$("f").click()});
+ btn("Назад",menu)}
+function portraits(){screen("<b>Загрузите свою картинку для каждой эмоции</b>");
+ for(const k in E)btn(E[k]+(pics[k]?" ✓":""),()=>{pick=k;$("f").click()});
+ btn("Назад",menu)}
+function clean(c){const x=c.getContext("2d"),w=c.width,h=c.height,d=x.getImageData(0,0,w,h),a=d.data,s=[],seen=new Uint8Array(w*h);
+ for(let i=0;i<w;i++)s.push(i,i+w*(h-1));for(let j=0;j<h;j++)s.push(j*w,j*w+w-1);
+ while(s.length){const p=s.pop();if(p<0||p>=w*h||seen[p])continue;seen[p]=1;const i=p*4;
+  if(a[i+3]>20&&Math.max(a[i],a[i+1],a[i+2])>14)continue;a[i+3]=0;
+  if(p%w)s.push(p-1);if(p%w<w-1)s.push(p+1);s.push(p-w,p+w)}
+ x.putImageData(d,0,0)}
+$("f").onchange=ev=>{const file=ev.target.files[0];if(!file)return;const im=new Image();
+ im.onload=()=>{const bg=pick.startsWith("bg_"),c=document.createElement("canvas"),k=Math.min(1,bg?600/im.width:800/im.height);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);if(!bg)clean(c);pics[pick]=bg?c.toDataURL("image/jpeg",.75):c.toDataURL("image/webp",.85);set("dg_p",pics);URL.revokeObjectURL(im.src);pick.startsWith("bg_")?backs():portraits()};
+ im.src=URL.createObjectURL(file);ev.target.value=""};
+function title(s){set("dg_s",s);set("dg_c"+s.ch,s);
+ screen("<i>Глава "+(s.ch+1)+"</i><h2>"+CH[s.ch].name+"</h2>");
+ setTimeout(()=>play(s),2300)}
+function play(s){st={...s};q=[];place(CH[s.ch].steps.slice(0,s.i).reduce((a,x)=>x[0]=="n"&&x[2]?x[2]:a,"h"));gem();face("n");$("s").classList.add("off");next()}
+function say(who,text){const u=$("ui");u.innerHTML="<div id='box'></div>";const b=$("box");
+ if(who){const w=document.createElement("span");w.id="who";w.textContent=who;b.append(w)}
+ const p=document.createElement("span");b.append(p);if(!who)p.style.fontStyle="italic";
+ let n=0;const tm=setInterval(()=>{p.textContent=text.slice(0,++n);if(n>=text.length)clearInterval(tm)},18);
+ b.onclick=()=>{if(n<text.length){n=text.length;p.textContent=text;clearInterval(tm)}else next()}}
+function next(){let x=q.shift();
+ if(!x){const steps=CH[st.ch].steps;
+  if(st.i>=steps.length)return end();
+  set("dg_s",st);x=steps[st.i];st={...st,i:st.i+1}}
+ if(x.c)return choose(x.c);
+ if(x[0]=="n"&&x[2])place(x[2]);
+ if(x[0]=="r"){face(x[1]);say("Ремус",x[2])}else say("",x[1])}
+function choose(list){const u=$("ui");
+ list.forEach(([text,cost,t,reply])=>{const b=document.createElement("button");
+  b.innerHTML="<span></span><span></span>";b.children[0].textContent=text;b.children[1].textContent=cost?"💎"+cost:"";
+  if(cost>st.d){b.disabled=true;b.style.opacity=.4}
+  b.onclick=()=>{st.d-=cost;st.t+=t;gem();q=[...reply];next()};u.append(b)})}
+function end(){const c=st.ch+1;
+ if(c<CH.length){const s={ch:c,i:0,d:st.d+200,t:st.t};set("dg_max",Math.max(c,get("dg_max")||0));return title(s)}
+ const [h,p]=st.t>=15?["Свет на кухне","Он берёт мою руку и на этот раз не отпускает. «Я всё ещё считаю это безрассудством, — тихо говорит он. — Но уходить больше не хочу». Потом наклоняется и целует меня, осторожно, будто спрашивая. Утром на столе снова две чашки."]:st.t>=9?["Две чашки","«Дайте мне время», — просит он. Наутро у моего места стоит горячий чай, а рядом сидит он. Не в дальнем конце стола."]:["Осторожность","Он желает мне доброй ночи и уходит. На краю стола остаётся плитка шоколада. Может быть, в другой раз мы оба окажемся смелее."];
+ screen("<i>Концовка</i><h2>"+h+"</h2><p>"+p+"</p><p>Доверие Ремуса: "+st.t+"</p>");btn("В меню",menu)}
+$("m").onclick=menu;
+st=fresh();gem();face("n");
+for(const k in E)if(pics[k]){const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.width;c.height=im.height;c.getContext("2d").drawImage(im,0,0);clean(c);pics[k]=c.toDataURL("image/webp",.85);set("dg_p",pics);if(cur==k)face(k)};im.src=pics[k]}
+screen("<i>Загрузка…</i><h1>Дом, где идёт дождь</h1>");setTimeout(menu,1500);
+</script></body></html>
